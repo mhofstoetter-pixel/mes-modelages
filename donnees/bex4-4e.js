@@ -13,6 +13,7 @@ window.MODELAGES["bex4-4e"] = {
   devise: "Représenter, c'est choisir : ce qu'un croquis retient est commandé par la question posée, jamais par ce qui tient sur la feuille.",
   exercice: "Exercice modèle — L'Asie orientale",
   fichePdf: "fiches/BEX4-4e-croquis-Asie-orientale.pdf", // fiche élève, regénérée depuis ?m=bex4-4e&fiche
+  fichePdfAide: "fiches/BEX4-4e-croquis-Asie-orientale-aide.pdf", // même fiche, figurés de la légende déjà dessinés (?fiche&aide)
 
   // L'ordre du modelage (celui de la correction : F et H dans la légende, puis P).
   ordre: ["Q", "F", "H", "P", "T"],
@@ -45,6 +46,18 @@ window.MODELAGES["bex4-4e"] = {
     { l: "P", nom: "Placer", texte: "Je place chaque figuré sur le fond de carte, **au même endroit que dans le document**. La route reste sur la mer. J'écris le nom des ports et du détroit à côté de leur figuré." },
     { l: "T", nom: "Titre", texte: "J'écris un titre qui **répond à la question** : il dit pourquoi l'Asie orientale est au cœur des échanges." },
   ],
+
+  // Fiche « avec aide » : les figurés de « Ma légende » sont déjà dessinés, l'élève écrit ce qu'ils représentent.
+  aide: {
+    legende: ["port-grand", "port-moyen", "route-double", "passage"],
+    demarche: {
+      F: "Dans **ma légende**, les figurés sont déjà dessinés. À côté de la ligne fléchée et des deux traits, j'écris l'élément coché qu'ils représentent.",
+      H: "Je compare la taille des carrés du document. Dans ma légende, à côté du **gros carré**, j'écris : très grands ports (Shanghai, Singapour). À côté du **carré moyen** : grands ports (Ningbo, Shenzhen, Guangzhou, Busan, Qingdao). Je laisse les plus petits ports.",
+    },
+    criteres: {
+      Figurés: "Chaque figuré de ma légende a son nom, et c'est le même figuré sur le croquis.",
+    },
+  },
 
   vocabulaire: [
     ["façade maritime", "littoral où se suivent de grands ports ouverts sur le monde"],

@@ -416,3 +416,4 @@ body.mode-fiche { overflow: auto; background: #e9e6de; user-select: text; }
 .d-nom-passage { fill: var(--rouge); font-weight: 700; font-style: normal; font-size: 10.5px; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 /* Fiche : une case à cocher au bout de chaque ligne de la légende du document */
 .mode-fiche .leg-doc li::after { content: ""; flex: 0 0 auto; width: 3.6mm; height: 3.6mm; border: 1.2px solid #333; border-radius: .8mm; margin-left: auto; }
+.f-symb svg { display: block; width: 100%; height: 100%; padding: .6mm; box-sizing: border-box; }

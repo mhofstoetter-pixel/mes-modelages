@@ -17,7 +17,7 @@
   // ------------------------------------------------------------------ Sommaire
   if (!M) {
     const liens = Object.entries(window.MODELAGES || {})
-      .map(([id, m]) => `<a href="?m=${encodeURIComponent(id)}"><b>${esc(m.titre)}</b><span>${esc(m.niveau)} · ${esc(m.exercice)}</span></a>${m.fichePdf ? `<p class="lien-fiche"><a href="${esc(m.fichePdf)}">Fiche élève en PDF</a> · <a href="?m=${encodeURIComponent(id)}&fiche">version imprimable</a></p>` : ""}`)
+      .map(([id, m]) => `<a href="?m=${encodeURIComponent(id)}"><b>${esc(m.titre)}</b><span>${esc(m.niveau)} · ${esc(m.exercice)}</span></a>${m.fichePdf ? `<p class="lien-fiche"><a href="${esc(m.fichePdf)}">Fiche élève en PDF</a> · <a href="?m=${encodeURIComponent(id)}&fiche">version imprimable</a>${m.fichePdfAide ? ` · <a href="${esc(m.fichePdfAide)}">Fiche avec aide (figurés dessinés)</a>` : ""}</p>` : ""}`)
       .join("");
     app.innerHTML = `<div class="sommaire">
       <h1>Mes modelages</h1>
@@ -185,6 +185,12 @@
   // ------------------------------------------------------------------ La fiche élève à imprimer (?fiche)
   if (params.has("fiche")) {
     document.body.classList.add("mode-fiche");
+    const aide = params.has("aide") && M.aide;
+    const demarche = M.demarche.map((d) => (aide && aide.demarche[d.l] ? { ...d, texte: aide.demarche[d.l] } : d));
+    const criteres = M.criteres.map(([c, t]) => [c, (aide && aide.criteres[c]) || t]);
+    const lignesLeg = aide
+      ? aide.legende.map((id) => symbole(M.maLegende.find((it) => it.id === id).symbole))
+      : Array.from({ length: M.lignesLegende || 4 }, () => "");
     document.title = `Fiche — ${M.exercice}`;
     const ligne = '<span class="f-pointilles"></span>';
     const svg = (contenu) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${contenu}</svg>`;
@@ -204,14 +210,14 @@
         </div>
         <div class="f-vocab"><b>Vocabulaire :</b> ${M.vocabulaire.map(([m, d]) => `<b>${esc(m)}</b> = ${esc(d)}`).join(" · ")}</div>
         <h2>Ma démarche, étape par étape</h2>
-        <ol class="f-demarche">${M.demarche.map((d) => `<li><span class="f-case"></span><b class="f-l">${d.l}</b><div><span class="f-dnom">${esc(d.nom)}</span><p>${surligne(d.texte)}</p></div></li>`).join("")}</ol>
+        <ol class="f-demarche">${demarche.map((d) => `<li><span class="f-case"></span><b class="f-l">${d.l}</b><div><span class="f-dnom">${esc(d.nom)}</span><p>${surligne(d.texte)}</p></div></li>`).join("")}</ol>
       </section>
       <section class="page">
         ${entete(M.exercice + " — mon croquis")}
         <figure class="f-fond">${svg(dessinFond())}</figure>
         <div class="f-bas">
-          <div class="f-legende-vide"><h3>Ma légende</h3>${Array.from({ length: M.lignesLegende || 4 }, () => `<div class="f-ligne-leg"><span class="f-symb"></span>${ligne}</div>`).join("")}</div>
-          <div class="f-criteres"><h3>Je vérifie mon croquis</h3><ul>${M.criteres.map(([c, t]) => `<li><span class="f-case"></span><span><b>${esc(c)}</b> : ${esc(t)}</span></li>`).join("")}</ul></div>
+          <div class="f-legende-vide"><h3>Ma légende</h3>${lignesLeg.map((sym) => `<div class="f-ligne-leg"><span class="f-symb">${sym}</span>${ligne}</div>`).join("")}</div>
+          <div class="f-criteres"><h3>Je vérifie mon croquis</h3><ul>${criteres.map(([c, t]) => `<li><span class="f-case"></span><span><b>${esc(c)}</b> : ${esc(t)}</span></li>`).join("")}</ul></div>
         </div>
         <div class="f-titre"><b>Titre :</b> ${ligne}</div><div class="f-titre-suite"></div>
       </section>
