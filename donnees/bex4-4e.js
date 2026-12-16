@@ -12,6 +12,7 @@ window.MODELAGES["bex4-4e"] = {
   niveau: "4e · G1 Littoraux et mers",
   devise: "Représenter, c'est choisir : ce qu'un croquis retient est commandé par la question posée, jamais par ce qui tient sur la feuille.",
   exercice: "Exercice modèle — L'Asie orientale",
+  fichePdf: "fiches/BEX4-4e-croquis-Asie-orientale.pdf", // fiche élève, regénérée depuis ?m=bex4-4e&fiche
 
   // L'ordre du modelage (celui de la correction : F et H dans la légende, puis P).
   ordre: ["Q", "F", "H", "P", "T"],

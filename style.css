@@ -344,3 +344,72 @@ g.pulse { animation-name: pulse-g; }
 .atoi:not(.guide) .leg-doc { display: none; }
 .atoi.guide .demarche li { padding: .28rem .7rem; }
 .atoi.guide .demarche { gap: .28rem; }
+
+/* ------------------------------------------------------------ Fiche élève à imprimer (?fiche) */
+@page { size: A4; margin: 9mm; }
+body.mode-fiche { overflow: auto; background: #e9e6de; user-select: text; }
+.mode-fiche #app { position: static; display: block; }
+.f-barre { text-align: center; padding: 12px; }
+.f-barre button { font-family: "Lexend"; font-size: 15px; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--bleu); color: #fff; cursor: pointer; }
+.fiche { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 30px; }
+.page {
+  width: 192mm; height: 279mm; background: #fff; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 3mm; font-size: 10.5pt; color: #111;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15); outline: 6mm solid #fff;
+}
+.f-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; border-bottom: 2px solid #111; padding-bottom: 2mm; }
+.f-niveau { font-family: "Lexend"; font-size: 9pt; color: var(--bleu); font-weight: 600; }
+.f-tete h1 { font-size: 15pt; margin: .5mm 0; line-height: 1.15; }
+.f-ex { font-family: "Lexend"; font-size: 10.5pt; font-weight: 600; }
+.f-nom { font-size: 10pt; line-height: 2; white-space: nowrap; }
+.f-pointilles { display: inline-block; width: 42mm; border-bottom: 1.2px dotted #555; height: 1em; vertical-align: baseline; }
+.f-question { font-family: "Lexend"; font-size: 12pt; font-weight: 600; border-left: 5px solid var(--bleu); background: #f3f6fb; padding: 2mm 3mm; }
+.f-question .cle { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.f-doc { display: flex; gap: 4mm; align-items: flex-start; }
+.f-carte { margin: 0; flex: 0 0 112mm; }
+.f-carte svg, .f-fond svg { display: block; width: 100%; height: auto; border: 1.5px solid #333; background: var(--mer); }
+.f-carte figcaption { font-size: 7.5pt; color: #444; margin-top: 1mm; }
+.mode-fiche .legende { flex: 1; border: 1.5px solid #333; border-radius: 0; padding: 2mm 2.5mm; }
+.mode-fiche .legende h3 { font-size: 9pt; color: #111; }
+.mode-fiche .legende h4 { font-size: 8.5pt; margin: 1.5mm 0 .5mm; }
+.mode-fiche .legende li { font-size: 8.5pt; padding: .4mm 0; gap: 2mm; }
+.mode-fiche .legende li svg { width: 9mm; height: 5.5mm; }
+.mode-fiche .legende li .marque { display: none; }
+.mode-fiche .leg-doc .valeurs { font-size: 7pt; }
+.f-vocab { font-size: 8.5pt; line-height: 1.35; border: 1px solid #bbb; padding: 1.5mm 2.5mm; }
+.f-vocab b { font-family: "Lexend"; }
+.page h2 { font-size: 12pt; margin: 1mm 0 0; }
+.f-demarche { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.6mm; }
+.f-demarche li { display: flex; align-items: flex-start; gap: 2.5mm; border: 1.2px solid #999; border-radius: 3mm; padding: 1.6mm 2.5mm; }
+.f-l { flex: 0 0 auto; display: grid; place-items: center; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--bleu); color: #fff; font-family: "Lexend"; font-size: 12pt; }
+.f-dnom { font-family: "Lexend"; font-weight: 700; font-size: 11pt; }
+.f-consigne { margin-left: 2mm; font-size: 8pt; border: 1px solid #999; border-radius: 99px; padding: 0 2mm; color: #333; }
+.f-demarche p { margin: .6mm 0 0; font-size: 10pt; line-height: 1.3; }
+.f-demarche .cle { font-weight: 700; }
+.f-case { flex: 0 0 auto; width: 4.2mm; height: 4.2mm; border: 1.4px solid #333; border-radius: 1mm; margin-top: 1.6mm; }
+.f-fond { margin: 0; }
+.f-fond svg { width: 100%; }
+.f-bas { display: flex; gap: 4mm; }
+.f-legende-vide, .f-criteres { border: 1.5px solid #333; padding: 2mm 3mm; }
+.f-legende-vide { flex: 0 0 95mm; }
+.f-criteres { flex: 1; }
+.f-bas h3 { font-family: "Lexend"; font-size: 10pt; margin: 0 0 1.5mm; }
+.f-ligne-leg { display: flex; align-items: center; gap: 3mm; margin: 2.2mm 0; }
+.f-symb { flex: 0 0 auto; width: 12mm; height: 7mm; border: 1.2px solid #333; }
+.f-ligne-leg .f-pointilles { flex: 1; width: auto; }
+.f-criteres ul { list-style: none; margin: 0; padding: 0; }
+.f-criteres li { display: flex; gap: 2mm; font-size: 8.5pt; line-height: 1.3; margin-bottom: 1.3mm; }
+.f-criteres .f-case { margin-top: .3mm; width: 3.4mm; height: 3.4mm; }
+.f-titre { font-size: 11pt; display: flex; gap: 2mm; align-items: baseline; margin-top: 1mm; }
+.f-titre .f-pointilles { flex: 1; width: auto; }
+@media print {
+  body.mode-fiche { background: #fff; }
+  .f-barre { display: none; }
+  .fiche { display: block; padding: 0; }
+  .page { box-shadow: none; outline: none; break-after: page; margin: 0; }
+  .page:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.f-titre-suite { height: 8mm; border-bottom: 1.2px dotted #555; margin-left: 15mm; }
+.sommaire .lien-fiche { margin: -.4rem 0 1.6rem 1.8rem; font-size: 1rem; }
+.sommaire .lien-fiche a { display: inline; padding: 0; margin: 0; border: 0; background: none; color: var(--bleu); text-decoration: underline; max-width: none; }

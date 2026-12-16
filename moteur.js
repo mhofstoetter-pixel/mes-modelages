@@ -17,7 +17,7 @@
   // ------------------------------------------------------------------ Sommaire
   if (!M) {
     const liens = Object.entries(window.MODELAGES || {})
-      .map(([id, m]) => `<a href="?m=${encodeURIComponent(id)}"><b>${esc(m.titre)}</b><span>${esc(m.niveau)} · ${esc(m.exercice)}</span></a>`)
+      .map(([id, m]) => `<a href="?m=${encodeURIComponent(id)}"><b>${esc(m.titre)}</b><span>${esc(m.niveau)} · ${esc(m.exercice)}</span></a>${m.fichePdf ? `<p class="lien-fiche"><a href="${esc(m.fichePdf)}">Fiche élève en PDF</a> · <a href="?m=${encodeURIComponent(id)}&fiche">version imprimable</a></p>` : ""}`)
       .join("");
     app.innerHTML = `<div class="sommaire">
       <h1>Mes modelages</h1>
@@ -179,6 +179,43 @@
     return `<section class="legende leg-moi" hidden><h3>Ma légende</h3><ul>${M.maLegende
       .map((it) => `<li data-leg="${it.id}">${symbole(it.symbole)}<span>${esc(it.texte)}</span></li>`)
       .join("")}</ul></section>`;
+  }
+
+  // ------------------------------------------------------------------ La fiche élève à imprimer (?fiche)
+  if (params.has("fiche")) {
+    document.body.classList.add("mode-fiche");
+    document.title = `Fiche — ${M.exercice}`;
+    const ligne = '<span class="f-pointilles"></span>';
+    const svg = (contenu) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${contenu}</svg>`;
+    const entete = (sousTitre) => `<header class="f-tete">
+        <div><div class="f-niveau">${esc(M.niveau)}</div><h1>${esc(M.titre)}</h1><div class="f-ex">${esc(sousTitre)}</div></div>
+        <div class="f-nom">Nom : ${ligne}<br>Classe : ${ligne}</div>
+      </header>
+      <div class="f-question"><b>Question :</b> ${surligne(M.question)}</div>`;
+    app.innerHTML = `${DEFS}
+    <div class="f-barre"><button onclick="print()">Imprimer ou enregistrer en PDF</button></div>
+    <div class="fiche">
+      <section class="page">
+        ${entete(M.exercice + " — le document")}
+        <div class="f-doc">
+          <figure class="f-carte cadres">${svg(dessinFond() + dessinDocument())}<figcaption>${esc(M.source)}</figcaption></figure>
+          ${legendeDocument().replace(" hidden", "")}
+        </div>
+        <div class="f-vocab"><b>Vocabulaire :</b> ${M.vocabulaire.map(([m, d]) => `<b>${esc(m)}</b> = ${esc(d)}`).join(" · ")}</div>
+        <h2>Ma démarche, étape par étape</h2>
+        <ol class="f-demarche">${M.demarche.map((d) => `<li><span class="f-case"></span><b class="f-l">${d.l}</b><div><span class="f-dnom">${esc(d.nom)}</span>${d.consigne ? `<span class="f-consigne">consigne ${d.consigne}</span>` : ""}<p>${surligne(d.texte)}</p></div></li>`).join("")}</ol>
+      </section>
+      <section class="page">
+        ${entete(M.exercice + " — mon croquis")}
+        <figure class="f-fond">${svg(dessinFond())}</figure>
+        <div class="f-bas">
+          <div class="f-legende-vide"><h3>Légende</h3>${Array.from({ length: 5 }, () => `<div class="f-ligne-leg"><span class="f-symb"></span>${ligne}</div>`).join("")}</div>
+          <div class="f-criteres"><h3>Je vérifie mon croquis</h3><ul>${M.criteres.map(([c, t]) => `<li><span class="f-case"></span><span><b>${esc(c)}</b> : ${esc(t)}</span></li>`).join("")}</ul></div>
+        </div>
+        <div class="f-titre"><b>Titre :</b> ${ligne}</div><div class="f-titre-suite"></div>
+      </section>
+    </div>`;
+    return;
   }
 
   // ------------------------------------------------------------------ Les écrans
