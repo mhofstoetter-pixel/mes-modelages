@@ -13,6 +13,9 @@ window.MODELAGES["bex4-4e"] = {
   devise: "Représenter, c'est choisir : ce qu'un croquis retient est commandé par la question posée, jamais par ce qui tient sur la feuille.",
   exercice: "Exercice modèle — L'Asie orientale",
 
+  // L'ordre du modelage (celui de la correction : F et H dans la légende, puis P).
+  ordre: ["Q", "F", "H", "P", "T"],
+
   methode: {
     moyen: "Quinze Flamants Partent Hiverner en Tunisie",
     lettres: [

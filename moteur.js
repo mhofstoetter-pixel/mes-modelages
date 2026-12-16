@@ -197,7 +197,7 @@
 
   <section class="ecran ecran-carte" data-ecran="carte">
     <header class="barre"><span class="bex">${esc(M.exercice)}</span>
-      <ol class="qfpht">${lettres.map((l) => `<li data-l="${l.l}"><b>${l.l}</b>${esc(l.nom)}</li>`).join("")}</ol>
+      <ol class="qfpht">${(M.ordre || lettres.map((l) => l.l)).map((x) => lettres.find((l) => l.l === x)).map((l) => `<li data-l="${l.l}"><b>${l.l}</b>${esc(l.nom)}</li>`).join("")}</ol>
     </header>
     <div class="question"><span class="etiq">Question :</span>${surligne(M.question)}</div>
     <div class="repere"><b class="repere-l"></b><span class="repere-t"></span></div>
