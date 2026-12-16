@@ -291,3 +291,56 @@ g.pulse { animation-name: pulse-g; }
 
 /* Petit repère d'étape, discret */
 .compteur { position: absolute; right: 1rem; bottom: .5rem; font-size: .75rem; color: #b5ad9b; font-family: "Lexend"; z-index: 5; }
+
+/* ------------------------------------------------------------ Le repère écrit (sous la question) */
+.repere {
+  margin: 0 2rem; display: flex; align-items: center; gap: .65rem;
+  font-family: "Lexend"; font-size: 1.15rem; line-height: 1.25;
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height var(--lent), opacity var(--lent), margin var(--lent);
+}
+.repere.visible { max-height: 3.2rem; opacity: 1; margin-top: .45rem; }
+.repere-l {
+  flex: 0 0 auto; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--bleu); color: #fff; font-weight: 700; font-size: 1rem;
+}
+.repere-t strong { color: var(--bleu); font-weight: 700; }
+.repere.neuf .repere-t { animation: glisse 600ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes glisse { from { opacity: 0; transform: translateX(-1rem); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------ À toi : la démarche guidée */
+.demarche { list-style: none; margin: .5rem 0 .2rem; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.demarche li {
+  background: #fff; border: 2px solid var(--ligne); border-radius: 12px; padding: .4rem .7rem;
+  transition: border-color var(--lent), background var(--lent), opacity var(--lent);
+}
+.d-tete { display: flex; align-items: center; gap: .6rem; font-family: "Lexend"; font-weight: 600; font-size: 1.05rem; }
+.d-tete b {
+  display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: #ece8dc; color: var(--encre); transition: all var(--lent);
+}
+.d-consigne { margin-left: auto; font-family: "Atkinson"; font-weight: 400; font-size: .8rem; color: var(--encre-douce);
+  border: 1.5px solid var(--ligne); border-radius: 999px; padding: .05rem .55rem; white-space: nowrap; }
+.demarche p { margin: .25rem 0 .1rem 2.4rem; font-size: .92rem; line-height: 1.3; color: var(--encre-douce); }
+.demarche .cle { font-weight: 700; color: var(--encre); }
+/* Une fois guidé : seule l'étape en cours se déplie */
+.atoi.guide .demarche p { display: none; }
+.atoi.guide .demarche li.courant { border-color: var(--bleu); background: var(--bleu-pale); }
+.atoi.guide .demarche li.courant .d-tete { font-size: 1.25rem; }
+.atoi.guide .demarche li.courant b { background: var(--bleu); color: #fff; width: 2.2rem; height: 2.2rem; }
+.atoi.guide .demarche li.courant p { display: block; font-size: 1.15rem; color: var(--encre); margin-top: .4rem; }
+.atoi.guide .demarche li.fait { opacity: .55; }
+.atoi.guide .demarche li.fait b { background: var(--vert); color: #fff; }
+
+/* « À toi » : légende du document compacte, sur deux colonnes */
+.atoi .leg-doc { padding: .45rem .7rem; }
+.atoi .leg-doc h3 { font-size: .8rem; margin-bottom: .1rem; }
+.atoi .leg-doc h4 { font-size: .8rem; margin: .2rem 0 .05rem; }
+.atoi .leg-doc ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6rem; }
+.atoi .leg-doc li { font-size: .75rem; gap: .4rem; padding: .05rem .2rem; }
+.atoi .leg-doc li svg { width: 1.8rem; height: 1.1rem; }
+.atoi .leg-doc li[data-id="trafic"] { grid-column: 1 / -1; }
+.atoi .leg-doc .valeurs { font-size: .65rem; }
+.atoi:not(.guide) .leg-doc { display: none; }
+.atoi.guide .demarche li { padding: .28rem .7rem; }
+.atoi.guide .demarche { gap: .28rem; }

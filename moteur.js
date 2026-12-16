@@ -41,7 +41,7 @@
     doc: "aucun", legDoc: false, legMoi: false, vocab: false,
     projecteur: null, pulse: [], tri: "aucun", portsCaches: false,
     maLegende: [], croquis: [], noms: false, titre: null,
-    focusTrafic: false, rappelQuestion: false,
+    focusTrafic: false, rappelQuestion: false, repere: null, atoi: 0,
   };
   const ETATS = [];
   M.etapes.reduce((acc, e) => {
@@ -200,6 +200,7 @@
       <ol class="qfpht">${lettres.map((l) => `<li data-l="${l.l}"><b>${l.l}</b>${esc(l.nom)}</li>`).join("")}</ol>
     </header>
     <div class="question"><span class="etiq">Question :</span>${surligne(M.question)}</div>
+    <div class="repere"><b class="repere-l"></b><span class="repere-t"></span></div>
     <main class="scene">
       <div class="carte-col">
         <div class="carte-cadre"><div class="carte" id="carte">${svgCarte(true)}<div class="projecteur"></div></div></div>
@@ -221,9 +222,8 @@
       </div>
       <aside class="panneau">
         <h2>À toi !</h2>
-        <p class="sous">Même document, même question : réalise le croquis.</p>
-        <ol class="consignes">${M.consignes.map((c) => `<li>${esc(c)}</li>`).join("")}</ol>
-        <div class="rappel-qfpht">${lettres.map((l) => `<span><b>${l.l}</b>${esc(l.nom)}</span>`).join("")}</div>
+        <p class="sous">Même document, même question. Je suis les étapes dans l'ordre.</p>
+        <ol class="demarche">${M.demarche.map((d) => `<li data-l="${d.l}"><div class="d-tete"><b>${d.l}</b><span class="d-nom">${esc(d.nom)}</span>${d.consigne ? `<span class="d-consigne">consigne ${d.consigne}</span>` : ""}</div><p>${surligne(d.texte)}</p></li>`).join("")}</ol>
       </aside>
     </main>
   </section>
@@ -242,6 +242,8 @@
   const vocab = ecranCarte.querySelector(".vocab");
   const titreCroquis = ecranCarte.querySelector(".titre-croquis");
   const compteur = app.querySelector(".compteur");
+  const repere = ecranCarte.querySelector(".repere");
+  const demarche = [...app.querySelectorAll(".demarche li")];
 
   // ------------------------------------------------------------------ Affichage d'une étape
   let etape = 0;
@@ -298,6 +300,25 @@
     vocab.classList.toggle("visible", s.vocab);
     titreCroquis.classList.toggle("visible", s.croquis.length > 0 || !!s.titre);
     ecranCarte.querySelector(".source").style.opacity = s.doc === "plein" ? 1 : 0;
+
+    // Le repère écrit sous la question
+    repere.classList.toggle("visible", !!s.repere && !s.questionSeule);
+    if (s.repere) {
+      const change = !precedent || precedent.repere !== s.repere || precedent.lettre !== s.lettre;
+      if (change) {
+        repere.querySelector(".repere-l").textContent = s.lettre || "";
+        repere.querySelector(".repere-t").innerHTML = surligne(s.repere).replace(/<span class="cle">/g, "<strong>").replace(/<\/span>/g, "</strong>");
+        repere.classList.remove("neuf"); void repere.offsetWidth;
+        if (avance) repere.classList.add("neuf");
+      }
+    }
+
+    // « À toi » : l'étape de la démarche en cours
+    demarche.forEach((li, k) => {
+      li.classList.toggle("courant", s.atoi === k + 1);
+      li.classList.toggle("fait", s.atoi > k + 1);
+    });
+    app.querySelector(".atoi").classList.toggle("guide", s.atoi > 0);
 
     compteur.textContent = `${etape + 1} / ${N}`;
     history.replaceState(null, "", `?m=${encodeURIComponent(idModelage)}#${etape + 1}`);
