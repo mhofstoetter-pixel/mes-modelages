@@ -242,6 +242,14 @@ window.DOCUMENTS["asie-facade"] = {
    "d": "M330,192 C350,160 380,140 404,126"
   },
   {
+   "type": "texte",
+   "categorie": "passage",
+   "classe": "d-nom-passage",
+   "x": 4,
+   "y": 438,
+   "texte": "Détroit de Malacca"
+  },
+  {
    "type": "passage",
    "d": "M47,476 L63,456 M54,481 L70,461"
   },

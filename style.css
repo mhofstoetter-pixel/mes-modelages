@@ -413,3 +413,6 @@ body.mode-fiche { overflow: auto; background: #e9e6de; user-select: text; }
 .f-titre-suite { height: 8mm; border-bottom: 1.2px dotted #555; margin-left: 15mm; }
 .sommaire .lien-fiche { margin: -.4rem 0 1.6rem 1.8rem; font-size: 1rem; }
 .sommaire .lien-fiche a { display: inline; padding: 0; margin: 0; border: 0; background: none; color: var(--bleu); text-decoration: underline; max-width: none; }
+.d-nom-passage { fill: var(--rouge); font-weight: 700; font-style: normal; font-size: 10.5px; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+/* Fiche : une case à cocher au bout de chaque ligne de la légende du document */
+.mode-fiche .leg-doc li::after { content: ""; flex: 0 0 auto; width: 3.6mm; height: 3.6mm; border: 1.2px solid #333; border-radius: .8mm; margin-left: auto; }

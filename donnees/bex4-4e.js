@@ -37,20 +37,20 @@ window.MODELAGES["bex4-4e"] = {
     "Écris un titre qui répond à la question.",
   ],
 
-  // « À toi » : la démarche guidée, dans l'ordre du modelage. « consigne » renvoie à la fiche.
+  // « À toi » et fiche élève : la démarche guidée, dans l'ordre du modelage.
   demarche: [
-    { l: "Q", nom: "Question", texte: "Je relis la question et je souligne les mots-clés. Dans la légende du document, je trie : je garde ce qui répond, je laisse le reste." },
-    { l: "F", nom: "Figuré", consigne: 1, texte: "Dans ma légende, je dessine un figuré pour chaque élément gardé : un point pour un lieu, une ligne pour un trajet, une surface pour une zone." },
-    { l: "H", nom: "Hiérarchiser", consigne: 1, texte: "Plus l'élément compte, plus son figuré est gros : je compare les carrés du document." },
-    { l: "P", nom: "Placer", consigne: 2, texte: "Je place chaque élément sur le fond de carte, au même endroit que dans le document, et j'écris le nom des lieux." },
-    { l: "T", nom: "Titre", consigne: 3, texte: "J'écris un titre qui répond à la question : il donne la raison." },
+    { l: "Q", nom: "Question", texte: "Je souligne dans la question le mot **Pourquoi** et ce qu'il faut expliquer. Dans la légende du document, je coche ce que je garde : ce qui **répond à la question**. Je barre ce que je laisse." },
+    { l: "F", nom: "Figuré", texte: "Dans **ma légende**, je dessine un figuré pour chaque élément coché : une ligne avec une flèche à chaque bout pour la route, deux traits pour le passage. J'écris à côté ce qu'il représente. Pour les ports, ce sera un carré : je le dessine à l'étape H." },
+    { l: "H", nom: "Hiérarchiser", texte: "Je compare la taille des carrés du document. Dans ma légende, je fais deux lignes pour les ports : un **gros carré** pour les très grands ports (Shanghai, Singapour), un **carré moyen** pour les grands ports (Ningbo, Shenzhen, Guangzhou, Busan, Qingdao). Je laisse les plus petits ports." },
+    { l: "P", nom: "Placer", texte: "Je place chaque figuré sur le fond de carte, **au même endroit que dans le document**. La route reste sur la mer. J'écris le nom des ports et du détroit à côté de leur figuré." },
+    { l: "T", nom: "Titre", texte: "J'écris un titre qui **répond à la question** : il dit pourquoi l'Asie orientale est au cœur des échanges." },
   ],
 
   vocabulaire: [
     ["façade maritime", "littoral où se suivent de grands ports ouverts sur le monde"],
     ["conteneur", "grande boîte en métal qui transporte les marchandises sur les navires"],
     ["EVP", "unité qui compte les conteneurs (1 EVP = un conteneur de 6 mètres)"],
-    ["passage stratégique", "passage étroit entre deux terres, très fréquenté par les navires"],
+    ["passage stratégique", "détroit (passage de mer étroit entre deux terres) très fréquenté par les navires"],
     ["arrière-pays", "territoire à l'intérieur des terres relié au port"],
     ["piraterie", "attaque de navires en mer pour voler ou prendre des otages"],
   ],
@@ -92,12 +92,13 @@ window.MODELAGES["bex4-4e"] = {
     bon: "L'Asie orientale, au cœur des échanges mondiaux : de très grands ports sur la principale route maritime",
   },
 
+  // Dans l'ordre de la démarche (Q·F·H·P·T).
   criteres: [
     ["Sélection", "Le croquis montre seulement des éléments qui répondent à la question."],
-    ["Figurés", "Chaque élément a un figuré adapté (point, ligne, surface), le même sur le croquis et dans la légende."],
-    ["Placement", "Chaque figuré est au bon endroit et les lieux sont nommés."],
-    ["Hiérarchie", "Les éléments qui comptent le plus ont les figurés les plus gros."],
-    ["Titre", "Le titre répond à la question."],
+    ["Figurés", "Chaque élément a un figuré adapté, le même sur le croquis et dans la légende."],
+    ["Hiérarchie", "Les ports qui comptent le plus ont les carrés les plus gros."],
+    ["Placement", "Chaque figuré est au bon endroit et les ports et le détroit sont nommés."],
+    ["Titre", "Le titre répond à la question pourquoi."],
   ],
 
   // ------------------------------------------------------------------ Le déroulé
@@ -169,14 +170,14 @@ window.MODELAGES["bex4-4e"] = {
     { set: { ecran: "atoi", atoi: 0 },
       note: "À vous : même document, même question. Vous suivez les mêmes étapes que moi, dans le même ordre." },
     { set: { atoi: 1 },
-      note: "Q : relisez la question, soulignez les mots-clés, triez dans la légende du document. Vérifier : ont-ils laissé la piraterie et l'arrière-pays ?" },
+      note: "Q : soulignez « Pourquoi » et ce qu'il faut expliquer, puis cochez ce que vous gardez et barrez ce que vous laissez dans la légende du document. Vérifier : ont-ils laissé la piraterie et l'arrière-pays ?" },
     { set: { atoi: 2 },
-      note: "F (consigne 1) : un figuré par élément gardé, dans la légende. Vérifier : point pour les ports, ligne fléchée pour la route, deux traits pour le détroit." },
+      note: "F (consigne 1) : un figuré par élément gardé, dans la légende. Vérifier : carré pour les ports, ligne fléchée pour la route, deux traits pour le détroit." },
     { set: { atoi: 3 },
       note: "H (consigne 1) : les plus gros ports ont le plus gros carré. Vérifier : deux tailles de carrés dans la légende." },
     { set: { atoi: 4 },
       note: "P (consigne 2) : placer et nommer. Vérifier : ports sur la côte, route sur la mer, noms à l'horizontale." },
     { set: { atoi: 5 },
-      note: "T (consigne 3) : un titre qui répond à « pourquoi ». Critères : sélection, figurés, placement, hiérarchie, titre." },
+      note: "T (consigne 3) : un titre qui répond à « pourquoi ». Puis ils vérifient leur croquis avec la grille de la fiche : sélection, figurés, hiérarchie, placement, titre." },
   ],
 };

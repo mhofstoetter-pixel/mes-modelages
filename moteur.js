@@ -56,6 +56,7 @@
   // ------------------------------------------------------------------ Dessin de la carte
   const portsGardes = new Set(M.croquis.filter((c) => c.type === "port").map((c) => c.id));
   const categorie = (el) => {
+    if (el.categorie) return el.categorie;
     if (el.type === "port") return "trafic";
     if (el.type === "passage") return "passage";
     if (el.type === "cadre") return "puissance";
@@ -96,7 +97,7 @@
       } else if (el.type === "passage") {
         s += `<path class="d-passage${c}" data-cat="passage" d="${el.d}"/>`;
       } else if (el.type === "texte") {
-        s += `<text class="d-texte${c}" data-cat="${cat}" x="${el.x}" y="${el.y}">${esc(el.texte)}</text>`;
+        s += `<text class="d-texte${el.classe ? " " + el.classe : ""}${c}" data-cat="${cat}" x="${el.x}" y="${el.y}">${esc(el.texte)}</text>`;
       } else if (el.type === "cadre") {
         const w = el.texte.length * 8.2 + 12;
         s += `<g class="d-cadre${c}" data-cat="puissance"><rect x="${el.x - 6}" y="${el.y - 13}" width="${w}" height="19" rx="2"/><text x="${el.x}" y="${el.y + 1}">${esc(el.texte)}</text></g>`;
@@ -191,7 +192,7 @@
         <div><div class="f-niveau">${esc(M.niveau)}</div><h1>${esc(M.titre)}</h1><div class="f-ex">${esc(sousTitre)}</div></div>
         <div class="f-nom">Nom : ${ligne}<br>Classe : ${ligne}</div>
       </header>
-      <div class="f-question"><b>Question :</b> ${surligne(M.question)}</div>`;
+      <div class="f-question"><b>Question :</b> ${esc(M.question.replace(/\*\*/g, ""))}</div>`;
     app.innerHTML = `${DEFS}
     <div class="f-barre"><button onclick="print()">Imprimer ou enregistrer en PDF</button></div>
     <div class="fiche">
@@ -209,7 +210,7 @@
         ${entete(M.exercice + " — mon croquis")}
         <figure class="f-fond">${svg(dessinFond())}</figure>
         <div class="f-bas">
-          <div class="f-legende-vide"><h3>Légende</h3>${Array.from({ length: 5 }, () => `<div class="f-ligne-leg"><span class="f-symb"></span>${ligne}</div>`).join("")}</div>
+          <div class="f-legende-vide"><h3>Ma légende</h3>${Array.from({ length: M.lignesLegende || 4 }, () => `<div class="f-ligne-leg"><span class="f-symb"></span>${ligne}</div>`).join("")}</div>
           <div class="f-criteres"><h3>Je vérifie mon croquis</h3><ul>${M.criteres.map(([c, t]) => `<li><span class="f-case"></span><span><b>${esc(c)}</b> : ${esc(t)}</span></li>`).join("")}</ul></div>
         </div>
         <div class="f-titre"><b>Titre :</b> ${ligne}</div><div class="f-titre-suite"></div>
@@ -249,7 +250,7 @@
     <footer class="vocab">${M.vocabulaire.map(([m, d]) => `<span><b>${esc(m)}</b> = ${esc(d)}</span>`).join("")}</footer>
   </section>
 
-  <section class="ecran atoi souligne" data-ecran="atoi">
+  <section class="ecran atoi" data-ecran="atoi">
     <header class="barre"><span class="bex">${esc(M.exercice)}</span></header>
     <div class="question"><span class="etiq">Question :</span>${surligne(M.question)}</div>
     <main class="scene">
