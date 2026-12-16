@@ -188,8 +188,17 @@
     const aide = params.has("aide") && M.aide;
     const demarche = M.demarche.map((d) => (aide && aide.demarche[d.l] ? { ...d, texte: aide.demarche[d.l] } : d));
     const criteres = M.criteres.map(([c, t]) => [c, (aide && aide.criteres[c]) || t]);
+    // Figurés en contour noir, sans couleur : l'élève les colorie.
+    const contour = (type) => {
+      const b = (i) => `<svg viewBox="0 0 40 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round">${i}</svg>`;
+      if (type === "port-grand") return b(`<rect x="8.5" y=".6" width="23" height="22.8"/>`);
+      if (type === "port") return b(`<rect x="13" y="5" width="14" height="14"/>`);
+      if (type === "route-double") return b(`<path d="M1,12 L10,3 L10,8 L30,8 L30,3 L39,12 L30,21 L30,16 L10,16 L10,21 Z"/>`);
+      if (type === "passage") return b(`<path d="M9,22 L16,2 L22,2 L15,22 Z M19,22 L26,2 L32,2 L25,22 Z"/>`);
+      return "";
+    };
     const lignesLeg = aide
-      ? aide.legende.map((id) => symbole(M.maLegende.find((it) => it.id === id).symbole))
+      ? aide.legende.map((id) => contour(M.maLegende.find((it) => it.id === id).symbole))
       : Array.from({ length: M.lignesLegende || 4 }, () => "");
     document.title = `Fiche — ${M.exercice}`;
     const ligne = '<span class="f-pointilles"></span>';
@@ -216,7 +225,7 @@
         ${entete(M.exercice + " — mon croquis")}
         <figure class="f-fond">${svg(dessinFond())}</figure>
         <div class="f-bas">
-          <div class="f-legende-vide"><h3>Ma légende</h3>${lignesLeg.map((sym) => `<div class="f-ligne-leg"><span class="f-symb">${sym}</span>${ligne}</div>`).join("")}</div>
+          <div class="f-legende-vide"><h3>Ma légende</h3>${lignesLeg.map((sym) => `<div class="f-ligne-leg"><span class="f-symb${sym ? " f-symb-aide" : ""}">${sym}</span>${ligne}</div>`).join("")}</div>
           <div class="f-criteres"><h3>Je vérifie mon croquis</h3><ul>${criteres.map(([c, t]) => `<li><span class="f-case"></span><span><b>${esc(c)}</b> : ${esc(t)}</span></li>`).join("")}</ul></div>
         </div>
         <div class="f-titre"><b>Titre :</b> ${ligne}</div><div class="f-titre-suite"></div>

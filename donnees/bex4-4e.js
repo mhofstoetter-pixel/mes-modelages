@@ -47,15 +47,15 @@ window.MODELAGES["bex4-4e"] = {
     { l: "T", nom: "Titre", texte: "J'écris un titre qui **répond à la question** : il dit pourquoi l'Asie orientale est au cœur des échanges." },
   ],
 
-  // Fiche « avec aide » : les figurés de « Ma légende » sont déjà dessinés, l'élève écrit ce qu'ils représentent.
+  // Fiche « avec aide » : les figurés de « Ma légende » sont déjà dessinés en contour, l'élève les colorie et écrit ce qu'ils représentent.
   aide: {
     legende: ["port-grand", "port-moyen", "route-double", "passage"],
     demarche: {
-      F: "Dans **ma légende**, les figurés sont déjà dessinés. À côté de la ligne fléchée et des deux traits, j'écris l'élément coché qu'ils représentent.",
-      H: "Je compare la taille des carrés du document. Dans ma légende, à côté du **gros carré**, j'écris : très grands ports (Shanghai, Singapour). À côté du **carré moyen** : grands ports (Ningbo, Shenzhen, Guangzhou, Busan, Qingdao). Je laisse les plus petits ports.",
+      F: "Dans **ma légende**, les figurés sont déjà dessinés. Je colorie la ligne fléchée en **bleu foncé** et les deux traits en **rouge**. À côté, j'écris l'élément coché qu'ils représentent.",
+      H: "Je compare la taille des carrés du document. Dans ma légende, je colorie les deux carrés en **bleu**. À côté du **gros carré**, j'écris : très grands ports (Shanghai, Singapour). À côté du **carré moyen** : grands ports (Ningbo, Shenzhen, Guangzhou, Busan, Qingdao). Je laisse les plus petits ports.",
     },
     criteres: {
-      Figurés: "Chaque figuré de ma légende a son nom, et c'est le même figuré sur le croquis.",
+      Figurés: "Chaque figuré de ma légende est colorié et a son nom. Sur le croquis, c'est le même figuré, de la même couleur.",
     },
   },
 

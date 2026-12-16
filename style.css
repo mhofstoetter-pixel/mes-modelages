@@ -417,3 +417,6 @@ body.mode-fiche { overflow: auto; background: #e9e6de; user-select: text; }
 /* Fiche : une case à cocher au bout de chaque ligne de la légende du document */
 .mode-fiche .leg-doc li::after { content: ""; flex: 0 0 auto; width: 3.6mm; height: 3.6mm; border: 1.2px solid #333; border-radius: .8mm; margin-left: auto; }
 .f-symb svg { display: block; width: 100%; height: 100%; padding: .6mm; box-sizing: border-box; }
+.f-symb.f-symb-aide { border: 0; width: 15mm; height: 8.8mm; }
+.f-ligne-leg:has(.f-symb-aide) { margin: 1.2mm 0; }
+.f-symb-aide svg { padding: 0; }
