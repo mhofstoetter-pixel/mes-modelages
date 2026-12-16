@@ -203,7 +203,7 @@
         </div>
         <div class="f-vocab"><b>Vocabulaire :</b> ${M.vocabulaire.map(([m, d]) => `<b>${esc(m)}</b> = ${esc(d)}`).join(" · ")}</div>
         <h2>Ma démarche, étape par étape</h2>
-        <ol class="f-demarche">${M.demarche.map((d) => `<li><span class="f-case"></span><b class="f-l">${d.l}</b><div><span class="f-dnom">${esc(d.nom)}</span>${d.consigne ? `<span class="f-consigne">consigne ${d.consigne}</span>` : ""}<p>${surligne(d.texte)}</p></div></li>`).join("")}</ol>
+        <ol class="f-demarche">${M.demarche.map((d) => `<li><span class="f-case"></span><b class="f-l">${d.l}</b><div><span class="f-dnom">${esc(d.nom)}</span><p>${surligne(d.texte)}</p></div></li>`).join("")}</ol>
       </section>
       <section class="page">
         ${entete(M.exercice + " — mon croquis")}
@@ -260,7 +260,7 @@
       <aside class="panneau">
         <h2>À toi !</h2>
         <p class="sous">Même document, même question. Je suis les étapes dans l'ordre.</p>
-        <ol class="demarche">${M.demarche.map((d) => `<li data-l="${d.l}"><div class="d-tete"><b>${d.l}</b><span class="d-nom">${esc(d.nom)}</span>${d.consigne ? `<span class="d-consigne">consigne ${d.consigne}</span>` : ""}</div><p>${surligne(d.texte)}</p></li>`).join("")}</ol>
+        <ol class="demarche">${M.demarche.map((d) => `<li data-l="${d.l}"><div class="d-tete"><b>${d.l}</b><span class="d-nom">${esc(d.nom)}</span></div><p>${surligne(d.texte)}</p></li>`).join("")}</ol>
       </aside>
     </main>
   </section>
